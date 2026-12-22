@@ -87,13 +87,14 @@ h1 .hello { display:block; font-size:1.25rem; font-weight:500; letter-spacing:0;
 .social a:hover { border-color:var(--blue); color:var(--blue); }
 
 /* Timeline (Gantt) */
-.gantt { --n:40; margin-bottom:36px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+.gantt { --n:16; margin-bottom:36px; padding-bottom:28px; border-bottom:1px solid var(--line); }
 .g-row { display:grid; grid-template-columns:150px 1fr; align-items:center; gap:14px; font-size:.82rem; min-height:30px; }
 .g-track { position:relative; height:100%; min-height:30px; background:repeating-linear-gradient(90deg, #f4f6fa 0 1px, transparent 1px calc(100% / var(--n))); }
 .g-bar { position:absolute; top:8px; height:14px; border-radius:3px; background:#8b96b0; left:calc(var(--s) / var(--n) * 100%); width:calc((var(--e, var(--n)) - var(--s)) / var(--n) * 100%); }
 .g-bar.now { background:var(--blue); }
-.g-axis { position:relative; height:20px; font-family:var(--mono); font-size:.72rem; color:var(--muted); }
-.g-axis span { position:absolute; left:calc(var(--s) / var(--n) * 100%); border-left:1px solid var(--line); padding-left:5px; }
+.g-axis { position:relative; height:36px; font-family:var(--mono); font-size:.72rem; color:var(--muted); }
+.g-axis span { position:absolute; left:calc(var(--s) / var(--n) * 100%); width:calc(100% / var(--n)); text-align:center; line-height:18px; }
+.g-axis b { display:block; font-weight:500; color:var(--ink); }
 .legend { display:flex; gap:18px; font-size:.78rem; color:var(--muted); margin-top:10px; }
 .legend i { display:inline-block; width:12px; height:8px; border-radius:2px; margin-right:6px; background:#8b96b0; }
 .legend i.now { background:var(--blue); }
@@ -151,6 +152,9 @@ footer { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; p
   .query { font-size:.75rem; padding:12px 14px; }
   .record { grid-template-columns:1fr; gap:14px; }
   .g-row { grid-template-columns:92px 1fr; gap:8px; font-size:.74rem; }
+  .g-axis { font-size:.62rem; }
+  .g-axis span { text-align:left; white-space:nowrap; }
+  .g-axis span.minor { color:transparent; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
@@ -227,13 +231,12 @@ footer { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; p
     <div class="result">
       <h2>My Experience</h2>
 
-      <!-- Garis waktu. --s = bulan mulai, --e = bulan selesai, dihitung dari Sep 2023 (= 0). -->
+      <!-- Garis waktu. --s = bulan mulai, --e = bulan selesai + 1, dihitung dari Sep 2025 (= 0). -->
       <div class="gantt" aria-hidden="true">
-        <div class="g-row"><span>Lippo Insurance</span><div class="g-track"><div class="g-bar now" style="--s:31"></div></div></div>
-        <div class="g-row"><span>HiMTI</span><div class="g-track"><div class="g-bar" style="--s:25;--e:38"></div></div></div>
-        <div class="g-row"><span>IDCamp</span><div class="g-track"><div class="g-bar" style="--s:24;--e:31"></div></div></div>
-        <div class="g-row"><span>Mercu Buana</span><div class="g-track"><div class="g-bar now" style="--s:0"></div></div></div>
-        <div class="g-row"><span></span><div class="g-axis"><span style="--s:4">2024</span><span style="--s:16">2025</span><span style="--s:28">2026</span></div></div>
+        <div class="g-row"><span>Lippo General Insurance</span><div class="g-track"><div class="g-bar now" style="--s:7"></div></div></div>
+        <div class="g-row"><span>HiMTI</span><div class="g-track"><div class="g-bar" style="--s:1;--e:14"></div></div></div>
+        <div class="g-row"><span>IDCamp</span><div class="g-track"><div class="g-bar" style="--s:0;--e:7"></div></div></div>
+        <div class="g-row"><span></span><div class="g-axis"></div></div>
         <div class="legend"><span><i class="now"></i>Ongoing</span><span><i></i>Completed</span></div>
       </div>
 
@@ -254,7 +257,7 @@ footer { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; p
           <p class="div-label">PSDM Division</p>
           <p class="org">Himpunan Mahasiswa Teknik Informatika (HiMTI)</p>
           <p class="desc">Responsible for overseeing the progress of internal organizational projects, ensuring effective time management, and coordinating teams to achieve program targets.</p>
-          <span class="year"><i class="far fa-calendar-alt"></i> October 2025 — October 2026</span>
+          <span class="year"><i class="far fa-calendar-alt"></i> Oktober 2025 — Oktober 2026</span>
         </div>
       </div>
 
@@ -435,23 +438,29 @@ footer { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; p
 </section>
 
 <footer>
-  <p>&copy; 2026 Devin Novansyah &nbsp;—&nbsp; All rights reserved.</p>
+  <p>&copy; 2025 Devin Novansyah &nbsp;—&nbsp; All rights reserved.</p>
   <span>Built with ♥ &amp; code</span>
 </footer>
 </main>
 
 <script>
-// Garis waktu mengikuti bulan berjalan
+// Garis waktu: label bulan dibuat otomatis, batang "now" mengikuti bulan berjalan
 const now = new Date();
-const months = (now.getFullYear() - 2023) * 12 + now.getMonth() - 8 + 1; // Sep 2023 = bulan pertama
+const total = (now.getFullYear() - 2025) * 12 + now.getMonth() - 8 + 1; // Sep 2025 = bulan pertama
 const gantt = document.querySelector('.gantt');
-gantt.style.setProperty('--n', months);
-const axis = gantt.querySelector('.g-axis');
-for (let y = 2027; y <= now.getFullYear(); y++) {
-  const s = document.createElement('span');
-  s.style.setProperty('--s', (y - 2023) * 12 - 8);
-  s.textContent = y;
-  axis.appendChild(s);
+gantt.style.setProperty('--n', total);
+for (let i = 0; i < total; i++) {
+  const d = new Date(2025, 8 + i, 1);
+  const label = document.createElement('span');
+  label.style.setProperty('--s', i);
+  if (i % 3) label.className = 'minor'; // disembunyikan di HP
+  label.textContent = d.toLocaleString('en-US', { month: 'short' });
+  if (i === 0 || d.getMonth() === 0) {
+    const year = document.createElement('b');
+    year.textContent = d.getFullYear();
+    label.appendChild(year);
+  }
+  gantt.querySelector('.g-axis').appendChild(label);
 }
 
 // Filter proyek: query ikut berubah
